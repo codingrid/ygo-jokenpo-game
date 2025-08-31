@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Yu-Gi-Oh | Jo-ken-po Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="container">
+    <h1>Yu‑Gi‑Oh <span class="subtitle">| Jo‑ken‑po Edition</span></h1>
+    <p class="tagline">Aprenda lógica de programação jogando pedra‑papel‑tesoura com skins do Duel Monsters ✨</p>
+  </header>
+
+  <main class="container grid">
+    <section class="panel card">
+      <h2>Escolha sua jogada</h2>
+      <div class="choices" id="choices">
+        <button class="choice" data-move="rock" aria-label="Pedra">
+          <img src="assets/rock.png" alt="Pedra">
+          <span>Pedra</span>
+        </button>
+        <button class="choice" data-move="paper" aria-label="Papel">
+          <img src="assets/paper.png" alt="Papel">
+          <span>Papel</span>
+        </button>
+        <button class="choice" data-move="scissors" aria-label="Tesoura">
+          <img src="assets/scissors.png" alt="Tesoura">
+          <span>Tesoura</span>
+        </button>
+      </div>
+
+      <div class="modes">
+        <button id="btn-reset" class="btn ghost">Reiniciar</button>
+        <button id="btn-toggle-dev" class="btn">Ver estado & lógica</button>
+      </div>
+    </section>
+
+    <section class="arena card">
+      <div class="scoreboard">
+        <div class="score">
+          <strong>Você</strong>
+          <span id="score-player">0</span>
+        </div>
+        <div class="score">
+          <strong>CPU</strong>
+          <span id="score-cpu">0</span>
+        </div>
+        <div class="round">
+          <strong>Rodada</strong>
+          <span id="round-number">1</span>
+        </div>
+      </div>
+
+      <div class="battle">
+        <div class="slot">
+          <img id="img-player" src="assets/card-back.png" alt="Carta do Jogador">
+          <p id="move-player" class="move-label">—</p>
+        </div>
+        <div class="vs">VS</div>
+        <div class="slot">
+          <img id="img-cpu" src="assets/card-back.png" alt="Carta do CPU">
+          <p id="move-cpu" class="move-label">—</p>
+        </div>
+      </div>
+
+      <div class="result">
+        <p id="result-text">Faça sua jogada!</p>
+      </div>
+    </section>
+
+    <aside class="dev card" id="dev-panel" hidden>
+      <h3>📦 Estado & 🔬 Lógica</h3>
+      <div class="dev-grid">
+        <div>
+          <h4>Estado atual</h4>
+          <pre id="dev-state"></pre>
+        </div>
+        <div>
+          <h4>Funções puras</h4>
+          <details open>
+            <summary><code>determineWinner(a, b)</code></summary>
+            <p>Recebe duas jogadas (<code>rock</code>, <code>paper</code>, <code>scissors</code>) e retorna somente o vencedor: <code>'player'</code>, <code>'cpu'</code> ou <code>'draw'</code>.</p>
+          </details>
+          <details>
+            <summary><code>cpuMove(rng)</code></summary>
+            <p>Gera a jogada do CPU usando um gerador pseudo‑aleatório injetado (<em>injeção de dependência</em>), o que mantém a função testável.</p>
+          </details>
+          <details>
+            <summary><code>nextRound(state)</code></summary>
+            <p>Retorna uma nova cópia do estado com a rodada incrementada (imutabilidade).</p>
+          </details>
+        </div>
+      </div>
+      <div class="legend">
+        <p><strong>Conceitos:</strong> <mark>Armazenamento manual de estado</mark> • <mark>Funções limpas</mark> • <mark>Organização de código</mark></p>
+      </div>
+    </aside>
+  
+    <audio id="bgm" src="assets/egyptian_duel.mp3" preload="auto" loop></audio>
+    </main>
+
+  <footer class="container footer">
+    <small>Feito com HTML, CSS e JS puros • Sem frameworks • Ideal para aulas introdutórias 💡</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
